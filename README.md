@@ -52,6 +52,18 @@
 
 ## 安装
 
+### 发布包安装
+
+从 [Releases](https://github.com/rockerzhao/dsh-ssh-sessions/releases) 下载 `dsh-ssh-sessions-<version>.tgz`（例如 `v0.1.0` 的 [dsh-ssh-sessions-0.1.0.tgz](https://github.com/rockerzhao/dsh-ssh-sessions/releases/download/v0.1.0/dsh-ssh-sessions-0.1.0.tgz)），在 DSH 的「插件」页添加该包，或用命令行安装：
+
+```bash
+dsh plugin add https://github.com/rockerzhao/dsh-ssh-sessions/releases/download/v0.1.0/dsh-ssh-sessions-0.1.0.tgz
+```
+
+当前版本见 [package.json](package.json) 的 `version` 字段与 Releases 页面。
+
+### 从源码安装
+
 ```bash
 git clone https://github.com/rockerzhao/dsh-ssh-sessions.git
 cd dsh-ssh-sessions
