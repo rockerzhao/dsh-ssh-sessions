@@ -17,6 +17,15 @@
     "client.js",
     "detach.js",
     "detach.html",
+    "detach-icon.svg",
+    "detach-icon-16.png",
+    "detach-icon-24.png",
+    "detach-icon-32.png",
+    "detach-icon-48.png",
+    "detach-icon-64.png",
+    "detach-icon-128.png",
+    "detach-icon-256.png",
+    "detach-icon.ico",
     "lib",
     "cordis.patch.yml",
     "locale",
@@ -40,6 +49,7 @@
     }
   },
   "dependencies": {
+    "koffi": "^3.1.1",
     "ssh2": "^1.17.0",
     "ws": "^8.18.0"
   },
