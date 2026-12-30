@@ -1,0 +1,58 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SSH 会话 · DSH</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --dsw-alias-bg-base: #14161a;
+        --dsw-alias-bg-layer-1: #191b20;
+        --dsw-alias-bg-layer-2: #22252c;
+        --dsw-alias-bg-overlay: #22252c;
+        --dsw-alias-bg-mask-1: rgba(0, 0, 0, 0.5);
+        --dsw-alias-border-l1: rgba(255, 255, 255, 0.1);
+        --dsw-alias-border-l2: rgba(255, 255, 255, 0.16);
+        --dsw-alias-border-l3: rgba(255, 255, 255, 0.22);
+        --dsw-alias-border-l4: rgba(255, 255, 255, 0.16);
+        --dsw-alias-label-primary: #e6e8ef;
+        --dsw-alias-label-secondary: #9aa1ad;
+        --dsw-alias-label-tertiary: #7b8290;
+        --dsw-alias-label-primary-foreground: #ffffff;
+        --dsw-alias-brand-primary: #6aa9ff;
+        --ssh-accent: #4da3ff;
+        --dsw-alias-state-business-primary: #6aa9ff;
+        --dsw-alias-state-success-primary: #45c26b;
+        --dsw-alias-state-error-primary: #ff6b6b;
+        --dsw-alias-state-warn-primary: #f0b429;
+        --dsw-alias-state-idle-primary: #7b8290;
+        --dsw-alias-interactive-bg-hover: rgba(255, 255, 255, 0.07);
+        --dsw-alias-button-primary-fill: #3b82f6;
+        --dsw-alias-button-primary-hover: #2563eb;
+        --dsw-radius-sm: 6px;
+        --dsw-radius-md: 8px;
+        --dsw-radius-panel: 12px;
+        --dsw-elevation-prominent: 0 12px 32px rgba(0, 0, 0, 0.45);
+        --dsw-mask-blur: blur(2px);
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--dsw-alias-bg-base);
+        color: var(--dsw-alias-label-primary);
+        font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 13px;
+        overflow: hidden;
+      }
+      #root {
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="detach.js"></script>
+  </body>
+</html>

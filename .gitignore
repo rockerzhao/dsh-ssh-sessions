@@ -1,0 +1,10 @@
+node_modules/
+.client.cjs
+*.log
+.DS_Store
+Thumbs.db
+
+# Local secrets or exported credential files must never be committed.
+secrets.json
+.env
+.credentials.yaml*

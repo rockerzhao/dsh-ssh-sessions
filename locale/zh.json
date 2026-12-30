@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "SSH 会话",
+    "description": "仿 MobaXterm 的 SSH 工作台：保存 SSH 会话并以多标签交互终端连接，SFTP 浏览远端文件，支持拖拽上传与下载。"
+  }
+}

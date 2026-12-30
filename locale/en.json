@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "SSH sessions",
+    "description": "MobaXterm-style SSH workbench: save SSH sessions, connect in multi-tab interactive terminals, and browse remote files over SFTP with drag-and-drop upload and download."
+  }
+}
