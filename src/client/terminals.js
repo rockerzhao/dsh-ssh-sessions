@@ -5,8 +5,50 @@ import { highlightPlainText } from './highlight.js'
 
 const sessions = new Map()
 
+/** 解析 #rgb / #rrggbb / #rrggbbaa 或 rgb() / rgba()，用于判断终端背景的深浅。 */
+function parseColor(value) {
+  const input = String(value || '').trim().toLowerCase()
+  const hex = /^#([0-9a-f]{3,8})$/.exec(input)?.[1]
+  if (hex) {
+    const full = hex.length <= 4 ? hex.replace(/./g, (c) => c + c) : hex
+    if (full.length !== 6 && full.length !== 8) return null
+    return {
+      r: parseInt(full.slice(0, 2), 16),
+      g: parseInt(full.slice(2, 4), 16),
+      b: parseInt(full.slice(4, 6), 16),
+    }
+  }
+  const rgb = /^rgba?\(([^)]+)\)$/.exec(input)?.[1]
+  if (!rgb) return null
+  const parts = rgb.split(/[\s,/]+/).filter(Boolean).map(Number)
+  if (parts.length < 3 || parts.slice(0, 3).some((n) => !Number.isFinite(n))) return null
+  return { r: parts[0], g: parts[1], b: parts[2] }
+}
+
+/**
+ * 选中高亮：DSH 的 layer-2 与终端背景几乎同色，选中后只差几个灰阶，很难看出来。
+ * 深色终端照 MobaXterm 的做法反色显示（浅底深字），浅色终端用蓝底白字；
+ * 失焦后的选中态也保留明显的底色块，点一下别处仍然能看清选中了什么。
+ */
+function selectionTheme(background, foreground) {
+  const color = parseColor(background)
+  const luminance = color ? 0.2126 * color.r + 0.7152 * color.g + 0.0722 * color.b : 0
+  if (luminance < 140) {
+    return {
+      selectionBackground: '#e6ecf5',
+      selectionForeground: '#101318',
+      selectionInactiveBackground: '#9aa4b4',
+    }
+  }
+  return {
+    selectionBackground: '#2f6fe0',
+    selectionForeground: '#ffffff',
+    selectionInactiveBackground: '#5b86cc',
+  }
+}
+
 function readTheme(host) {
-  const fallback = { background: '#14161b', foreground: '#e6e8ef', cursor: '#6aa9ff', selectionBackground: '#2b4a7a' }
+  const fallback = { background: '#14161b', foreground: '#e6e8ef', cursor: '#6aa9ff' }
   const ansi = {
     black: '#2e3436',
     red: '#ef2929',
@@ -25,19 +67,21 @@ function readTheme(host) {
     brightCyan: '#7af7f7',
     brightWhite: '#ffffff',
   }
-  if (!host || typeof window === 'undefined') return { ...fallback, ...ansi }
+  if (!host || typeof window === 'undefined') {
+    return { ...fallback, ...ansi, ...selectionTheme(fallback.background, fallback.foreground) }
+  }
   const style = window.getComputedStyle(host)
   const pick = (name, value) => style.getPropertyValue(name).trim() || value
   const background = pick('--dsw-alias-bg-base', fallback.background)
   const foreground = pick('--dsw-alias-label-primary', fallback.foreground)
+  const selection = selectionTheme(background, foreground)
   return {
     ...ansi,
     background,
     foreground,
     cursor: pick('--ssh-accent', fallback.cursor),
     cursorAccent: background,
-    selectionBackground: pick('--dsw-alias-bg-layer-2', fallback.selectionBackground),
-    selectionForeground: foreground,
+    ...selection,
   }
 }
 

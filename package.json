@@ -1,6 +1,6 @@
 {
   "name": "dsh-ssh-sessions",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "MobaXterm 风格的 SSH 会话与 SFTP 文件传输插件：保存会话、多标签交互终端、拖拽上传下载。",
   "type": "module",

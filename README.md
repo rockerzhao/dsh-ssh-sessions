@@ -29,7 +29,7 @@
 - **会话管理**：左侧栏「SSH 会话」入口打开主面板；保存、编辑、删除 SSH 会话（名称、主机、端口、用户名、密码或私钥认证、初始目录、所属目录）。支持按名称/主机/用户名搜索；目录可嵌套（目录行的「新建子目录」/「新建连接」按钮），目录和会话都可拖拽到其他目录或底部「移到根目录」区域；目录可删除（确认后连同子目录一起删除，目录内的连接不删除、自动移到上一级）；新建/编辑会话时可选择所属目录。
 - **多标签终端**：点击会话在新标签中连接，xterm.js 渲染交互终端，支持窗口尺寸同步、自动聚焦、中键关闭、连接失败重试与编辑会话。标签页右键或「⋯」菜单支持复制标签页、关闭当前、关闭其他、关闭所有。
 - **Moba 风格日志高亮**：终端默认开启日志关键字高亮——`INFO` 青色、`WARN` 黄色、`ERROR/FAIL` 红色、`DEBUG` 灰色、`OK/SUCCESS` 绿色，数字与 IP 显示蓝色，时间戳保持原色；已带 ANSI 颜色的输出原样显示。标签栏「高亮」按钮可开关并记忆。MobaXterm 的颜色来自它自带的 Keywords 语法高亮（日志文本本身没有 ANSI 码），这里是等价的终端侧着色。
-- **复制粘贴**：终端内松开鼠标选中文本即复制到剪贴板；终端内右键从剪贴板粘贴。
+- **复制粘贴**：终端内松开鼠标选中文本即复制到剪贴板；终端内右键从剪贴板粘贴。选中区域以高对比度底色显示（深色主题为 MobaXterm 风格的浅底深字反色，失去焦点后仍清晰可见）。
 - **字体**：标签栏「Aa」按钮可调整终端字体大小（10–24px，记忆在本地），所有已打开终端立即生效。
 - **SFTP 文件面板**：默认不显示文件列表（只连 SSH 时不触发列目录、也不读取 /etc/passwd）；点击标签栏的「SFTP」按钮才展开/收起。面板支持进入目录、返回上级、刷新、新建目录、上传按钮。文件和目录使用彩色类型图标（文件夹、脚本、Python、配置、压缩包、安装包、图片、文档等），悬停显示 Moba 风格详情卡（名称、修改时间、owner、group、权限 `drwxr-xr-x`、大小）。
 - **拖拽上传**：把本地文件或文件夹拖到文件面板任意位置上传到当前目录（文件夹按相对结构自动建目录），显示每个文件的进度并支持取消；也可用工具栏的「上传」按钮选择多个文件。隐藏文件面板或切到其他 DSH 面板时上传继续，回到面板后路径与传输记录仍在。
@@ -54,10 +54,10 @@
 
 ### 发布包安装
 
-从 [Releases](https://github.com/rockerzhao/dsh-ssh-sessions/releases) 下载 `dsh-ssh-sessions-<version>.tgz`（例如 `v0.1.0` 的 [dsh-ssh-sessions-0.1.0.tgz](https://github.com/rockerzhao/dsh-ssh-sessions/releases/download/v0.1.0/dsh-ssh-sessions-0.1.0.tgz)），在 DSH 的「插件」页添加该包，或用命令行安装：
+从 [Releases](https://github.com/rockerzhao/dsh-ssh-sessions/releases) 下载 `dsh-ssh-sessions-<version>.tgz`（例如最新 `v0.2.0` 的 [dsh-ssh-sessions-0.2.0.tgz](https://github.com/rockerzhao/dsh-ssh-sessions/releases/download/v0.2.0/dsh-ssh-sessions-0.2.0.tgz)），在 DSH 的「插件」页添加该包，或用命令行安装：
 
 ```bash
-dsh plugin add https://github.com/rockerzhao/dsh-ssh-sessions/releases/download/v0.1.0/dsh-ssh-sessions-0.1.0.tgz
+dsh plugin add https://github.com/rockerzhao/dsh-ssh-sessions/releases/download/v0.2.0/dsh-ssh-sessions-0.2.0.tgz
 ```
 
 当前版本见 [package.json](package.json) 的 `version` 字段与 Releases 页面。
