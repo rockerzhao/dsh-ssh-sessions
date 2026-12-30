@@ -23,7 +23,7 @@ await build({
 const code = await fs.readFile(tempFile, 'utf8')
 const wrapped = [
   'window.__ModuleLoader__.load({',
-  "  id: '@local/dsh-ssh-sessions',",
+  "  id: 'dsh-ssh-sessions',",
   '  factory(require) {',
   '    const module = { exports: {} };',
   '    const exports = module.exports;',

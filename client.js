@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-ssh-sessions',
+  id: 'dsh-ssh-sessions',
   factory(require) {
     const module = { exports: {} };
     const exports = module.exports;

@@ -1,4 +1,4 @@
-# SSH 会话（@local/dsh-ssh-sessions）
+# SSH 会话（dsh-ssh-sessions）
 
 仿 MobaXterm 的 DSH 插件：保存 SSH 会话，多标签交互终端（选中即复制、右键粘贴、日志关键字高亮），以及按需展开的 SFTP 文件面板（彩色文件图标、悬停详情、拖拽上传、带百分比进度的上传/下载）。
 
